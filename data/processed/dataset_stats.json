@@ -1,0 +1,30 @@
+{
+  "num_sentences_raw": 21487,
+  "num_relation_instances": 11292,
+  "by_relation": {
+    "同类关系": 10479,
+    "生产销售关系": 636,
+    "从属关系": 177
+  },
+  "harvested_orgs": 709,
+  "gazetteer_size": 1064,
+  "after_fit": 1000,
+  "fit_removed": 10292,
+  "train": 779,
+  "test": 221,
+  "relation_counts_all": {
+    "同类关系": 412,
+    "生产销售关系": 411,
+    "从属关系": 177
+  },
+  "relation_counts_train": {
+    "同类关系": 293,
+    "生产销售关系": 352,
+    "从属关系": 134
+  },
+  "relation_counts_test": {
+    "从属关系": 43,
+    "同类关系": 119,
+    "生产销售关系": 59
+  }
+}

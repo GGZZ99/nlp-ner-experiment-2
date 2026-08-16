@@ -1,0 +1,53 @@
+# 有色金属领域实体关系抽取 — 实验二配置（不含爬虫）
+
+project:
+  name: "有色金属领域实体关系抽取"
+  seed: 42
+
+relation_types:
+  - 同类关系
+  - 生产销售关系
+  - 从属关系
+
+relation_desc:
+  同类关系: "有色金属产品（或同类矿产）之间的并列/同类关系"
+  生产销售关系: "有色金属行业商家与产品之间的生产或销售关系"
+  从属关系: "有色金属组织机构之间的控股/子公司关系"
+
+paths:
+  raw_dir: "data/raw"
+  dict_dir: "data/dicts"
+  processed_dir: "data/processed"
+  embedding_dir: "data/embeddings"
+  model_dir: "outputs/models"
+  result_dir: "outputs/results"
+  figure_dir: "outputs/figures"
+
+dataset:
+  train_ratio: 0.8
+  test_ratio: 0.2
+  min_sentence_len: 8
+  max_sentence_len: 300
+  min_entity_len: 1
+  target_size: 1000
+  # 单类上限，避免同类关系占满一千条
+  max_per_class: 450
+
+word2vec:
+  vector_size: 100
+  window: 5
+  min_count: 1
+  sg: 1
+  epochs: 20
+  workers: 4
+
+model:
+  window_size: 2
+  embedding_dim: 100
+  hidden_units: 600
+  num_hidden_layers: 2
+  dropout: 0.3
+  learning_rate: 0.001
+  batch_size: 64
+  epochs: 20
+  early_stop_patience: 5
