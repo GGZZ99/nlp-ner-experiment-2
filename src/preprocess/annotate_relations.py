@@ -71,7 +71,7 @@ def harvest_company_names(sentences: list[str]) -> list[str]:
     return sorted(found, key=len, reverse=True)
 
 
-def _match_mentions(sentence: str, gazetteer: list[tuple[str, str]], min_entity_len: int) -> list[dict[str, Any]]:
+def match_mentions(sentence: str, gazetteer: list[tuple[str, str]], min_entity_len: int) -> list[dict[str, Any]]:
     n = len(sentence)
     covered = [False] * n
     mentions: list[dict[str, Any]] = []
@@ -205,7 +205,7 @@ def annotate_relations(
         sent = sent.strip().replace(" ", "")
         if not (min_len <= len(sent) <= max_len):
             continue
-        mentions = _match_mentions(sent, gazetteer, min_entity_len)
+        mentions = match_mentions(sent, gazetteer, min_entity_len)
         samples.extend(extract_relations_from_sentence(sent, mentions))
 
     counts: dict[str, int] = defaultdict(int)

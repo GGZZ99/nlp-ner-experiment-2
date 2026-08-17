@@ -18,7 +18,8 @@
 ├── scripts/
 │   ├── 01_build_dataset.py
 │   ├── 02_train_embeddings.py
-│   └── 03_train.py
+│   ├── 03_train.py
+│   └── 04_predict.py          # 输入句子，输出关系
 ├── src/
 └── outputs/
 ```
@@ -31,6 +32,7 @@ pip install -r requirements.txt
 python scripts/01_build_dataset.py
 python scripts/02_train_embeddings.py
 python scripts/03_train.py
+python scripts/04_predict.py --text "云南铝业股份有限公司拥有云南涌鑫金属加工有限公司三个控股子公司"
 ```
 
 详细说明见 **`实验手册.md`**。
