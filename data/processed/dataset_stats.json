@@ -1,30 +1,30 @@
 {
-  "num_sentences_raw": 21487,
-  "num_relation_instances": 11292,
+  "num_sentences_raw": 189957,
+  "num_relation_instances": 108603,
   "by_relation": {
-    "同类关系": 10479,
-    "生产销售关系": 636,
-    "从属关系": 177
+    "同类关系": 90319,
+    "生产销售关系": 16485,
+    "从属关系": 1799
   },
-  "harvested_orgs": 709,
-  "gazetteer_size": 1064,
-  "after_fit": 1000,
-  "fit_removed": 10292,
-  "train": 779,
-  "test": 221,
+  "harvested_orgs": 5344,
+  "gazetteer_size": 12345,
+  "after_fit": 108603,
+  "fit_removed": 0,
+  "train": 86613,
+  "test": 21990,
   "relation_counts_all": {
-    "同类关系": 412,
-    "生产销售关系": 411,
-    "从属关系": 177
+    "生产销售关系": 16485,
+    "同类关系": 90319,
+    "从属关系": 1799
   },
   "relation_counts_train": {
-    "同类关系": 293,
-    "生产销售关系": 352,
-    "从属关系": 134
+    "同类关系": 72163,
+    "生产销售关系": 13074,
+    "从属关系": 1376
   },
   "relation_counts_test": {
-    "从属关系": 43,
-    "同类关系": 119,
-    "生产销售关系": 59
+    "同类关系": 18156,
+    "生产销售关系": 3411,
+    "从属关系": 423
   }
 }

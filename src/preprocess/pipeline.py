@@ -113,12 +113,18 @@ def build_dataset(cfg: dict) -> dict:
         raise RuntimeError(f"有效关系样本过少({len(samples)})，请检查词典与语料。")
 
     before = len(samples)
-    samples = _fit_to_target(
-        samples,
-        target_size=int(ds_cfg.get("target_size", 1000)),
-        max_per_class=int(ds_cfg.get("max_per_class", 450)),
-        seed=cfg["project"]["seed"],
-    )
+    target_size = int(ds_cfg.get("target_size", 1000))
+    max_per_class = int(ds_cfg.get("max_per_class", 450))
+    if target_size <= 0:
+        rng = random.Random(cfg["project"]["seed"])
+        rng.shuffle(samples)
+    else:
+        samples = _fit_to_target(
+            samples,
+            target_size=target_size,
+            max_per_class=max_per_class if max_per_class > 0 else target_size,
+            seed=cfg["project"]["seed"],
+        )
     train, test = _split_by_sentence(
         samples,
         train_ratio=ds_cfg["train_ratio"],

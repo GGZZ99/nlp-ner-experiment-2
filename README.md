@@ -11,9 +11,9 @@
 ├── requirements.txt
 ├── config/config.yaml
 ├── data/
-│   ├── dicts/               # 产品 / 机构 / 矿产词典
-│   ├── raw/corpus.txt       # 已准备好的语料（与实验一同源）
-│   ├── processed/           # 标注后的 train/test.jsonl
+│   ├── dicts/               # 产品 / 机构 / 矿产 / 地名词典（与实验一同步）
+│   ├── raw/corpus.txt       # 与实验一同步的完整语料（约 19 万句）
+│   ├── processed/           # 全量关系样本 train/test.jsonl
 │   └── embeddings/          # Word2Vec（运行后生成）
 ├── scripts/
 │   ├── 01_build_dataset.py

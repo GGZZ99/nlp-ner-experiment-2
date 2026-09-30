@@ -29,9 +29,8 @@ dataset:
   min_sentence_len: 8
   max_sentence_len: 300
   min_entity_len: 1
-  target_size: 1000
-  # 单类上限，避免同类关系占满一千条
-  max_per_class: 450
+  target_size: 0          # 0 表示不抽样，使用远监督得到的全部关系实例
+  max_per_class: 0        # 0 表示不限制单类上限（与 target_size=0 配合）
 
 word2vec:
   vector_size: 100
